@@ -223,7 +223,10 @@ code {
   .numbers { grid-template-columns: repeat(3, 1fr); }
   .headline { font-size: 12pt; }
   .compact { font-size: 9.5pt; }
-  h2, h3, h4, .item-head { break-after: avoid; }
+  h2, h3, h4, .item-head, .list-title { break-after: avoid; }
+  /* 긴 목록은 줄 단위로 나눠, 제목만 앞 페이지에 남지 않게 */
+  .item > .achievements { break-inside: auto; }
+  .achievements li { break-inside: avoid; }
 
   /* PDF에서도 링크 색 유지 */
   * { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
