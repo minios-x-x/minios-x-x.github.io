@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>민경준 · iOS Developer</title>
-  <meta name="description" content="4년 9개월 차 iOS 개발자 민경준의 이력서">
+  <meta name="description" content="4년 차 iOS 개발자 민경준의 이력서">
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
   <link rel="stylesheet" href="style.css">
 </head>
@@ -29,22 +29,21 @@
     <section class="intro">
       <h2>소개</h2>
       <p>
-        4년 9개월 차 iOS 개발자입니다. 헬스케어 서비스의 환자용·약사용 앱 두 개를 iOS 1인 개발자로 전담하며,
-        Storyboard 기반 앱을 새 디자인과 함께 코드 기반 MVVM 구조로 처음부터 다시 만들었고, 이후 SwiftUI 전환과 async/await 전환을 주도했습니다.
+        4년 차 iOS 개발자입니다. 헬스케어 서비스의 환자용·약사용 앱 두 개를 1인 개발자로 전담했습니다.
+        Storyboard 기반 앱을 전면 걷어내고 처음부터 코드 기반으로 다시 만들었으며, 이후 SwiftUI와 async/await 전환을 이끌었습니다.
+        이 과정에서 AI 도구를 개발 전반에 활용했습니다. 요구사항이 명확한 작업은 AI로 초안을 빠르게 만든 뒤 프로젝트 구조에 맞게 다듬었고,
+        코드를 봐줄 동료가 없는 환경에서는 비즈니스 로직 일부를 AI에게 리뷰받으며 더 읽기 쉬운 코드로 정리했습니다.
       </p>
       <p>
-        처음 다루는 문제는 레퍼런스와 오픈소스 코드를 직접 조사해 풀어가는 편입니다. 첫 회사에서 채팅 UI를 조사하며 직접 구현한 경험이
-        다음 회사에서 Sendbird UIKit 대신 채팅 화면을 자체 구현하는 결정으로 이어졌고, 약국 통계 화면에서는 차트 라이브러리 없이 SwiftUI로 차트를 직접 그렸습니다.
-      </p>
-      <p>
-        최근에는 TCA(The Composable Architecture)를 개인 프로젝트로 학습하고, iOS 기술 질문을 실무 경험과 연결해 정리한 글을 꾸준히 블로그에 쓰고 있습니다.
-        Claude Code 같은 AI 코딩 도구도 실제 구현에 적극적으로 활용하고 있습니다.
+        처음 다루는 문제는 레퍼런스와 오픈소스 코드를 조사해 풀어가고, 그렇게 얻은 경험을 다음 문제에 응용합니다.
+        첫 회사에서 여러 서비스의 사례를 조사하며 채팅 UI를 직접 구현해 본 경험이 있었기에, 헬스포트에서는 업무에 맞는 채팅 화면을 자체 구현하기로 결정할 수 있었습니다.
+        문제가 생기면 추측으로 고치기보다 직접 재현해 원인을 확인한 뒤 해결하는 개발자입니다.
       </p>
     </section>
 
     <!-- ===== 경력 ===== -->
     <section>
-      <h2>경력 <span class="h2-sub">4년 9개월</span></h2>
+      <h2>경력</h2>
 
       <!-- 헬스포트 -->
       <article class="item">
@@ -53,123 +52,69 @@
           <span class="period">2024.02 – 2026.03 · 2년 2개월</span>
         </div>
         <p class="desc">
-          약사와 환자의 소통을 돕는 헬스케어 서비스 <b>굿팜</b>의 환자용 「모바일약국」과 약사용 「약사님용」 앱을
-          설계부터 배포·운영까지 전담했습니다. 디자이너와는 Figma 댓글로 구현 방식을 논의하고, 백엔드와는 데이터 스펙을 함께 조율했습니다.
+          약사와 환자를 잇는 헬스케어 서비스 <b>굿팜</b>의 「모바일약국」·「약사님용」 앱을 설계부터 배포·운영까지 전담
+          (<a href="https://apps.apple.com/kr/app/id1616970174">모바일약국</a> ·
+          <a href="https://apps.apple.com/kr/app/id6447938758">약사님용</a>)
         </p>
-        <ul class="facts">
-          <li>iOS 1인 개발자로 앱 2개 전담</li>
-          <li>업데이트 약 40회 배포</li>
-          <li>SwiftUI 전환율 82% · 58%</li>
+
+        <div class="topic">
+          <h4>라이브러리 없이 약국 통계 차트 구현</h4>
+          <p class="why">매출·조제 데이터를 한눈에 보려면 막대와 선을 겹친 차트가 필요했습니다.</p>
+          <ul>
+            <li>필요한 조건을 정해 AI로 SwiftUI <code>Path</code> 초안과 y축 눈금 계산 함수를 만들고, 선 그래프의 좌표 등 세부를 직접 수정해 주별·월별 통계 화면에 적용</li>
+          </ul>
+        </div>
+
+        <div class="topic">
+          <h4>SwiftUI · async/await 단계적 전환</h4>
+          <p class="why">한 번에 바꾸지 않고 영향이 적은 화면부터 진행해, 전체 화면의 82%·58%를 SwiftUI로 옮겼습니다.</p>
+          <ul>
+            <li>UIKit과 SwiftUI가 공존하는 구조를 설계하고, RxSwift·콜백 코드를 async/await로 전환</li>
+            <li>Figma 화면을 옮길 때 MCP가 생성한 코드는 기존 구조와 맞지 않아 쓰지 않고, 화면 캡처로 AI 초안을 받아 폰트·색·간격 규칙과 공통 컴포넌트에 맞게 다듬음</li>
+          </ul>
+        </div>
+
+        <div class="topic">
+          <h4>업무에 맞는 채팅 화면 자체 구현</h4>
+          <p class="why">Sendbird UIKit의 기본 화면으로는 약사 업무에 맞는 UI를 만들기 어려웠습니다.</p>
+          <ul>
+            <li>SendbirdChat SDK 위에 <code>UICollectionView</code>로 직접 구현해 업무에 맞게 바꿀 수 있는 구조 확보</li>
+          </ul>
+        </div>
+
+        <div class="topic">
+          <h4>리뷰어가 없는 1인 개발에서 코드 품질 챙기기</h4>
+          <ul>
+            <li>코드를 봐줄 동료가 없어, 비즈니스 로직 일부를 AI에게 리뷰받으며 더 짧고 읽기 쉬운 코드로 정리</li>
+            <li>AI가 작성한 코드도 그대로 쓰지 않고 검토. 파일명 중복 처리에서 예외 케이스를 찾아 더 단순한 방식을 제안하고 적용</li>
+          </ul>
+        </div>
+
+        <p class="list-title">그 밖의 주요 작업</p>
+        <ul class="achievements">
+          <li><b>앱 재구축</b> Storyboard를 걷어내고 코드 기반 UI·MVVM으로 새로 구성, 약사님용 핵심 화면은 약 3주 만에 출시</li>
+          <li><b>의약품 거래 기능</b> iOS 단독 개발 (2024.08 – 2025.02)</li>
+          <li><b>구조 개선</b> 로그인 모듈화, 싱글톤 제거와 의존성 주입, 프로토콜 기반 Worker로 테스트 가능한 구조 확보</li>
+          <li><b>무한 스크롤 날짜 선택기</b> 데이터를 반복 배치하고 선택 후 중앙으로 되돌리는 방식을 설계해 AI와 구현</li>
+          <li><b>품질</b> Instruments로 메모리 누수 추적·해결, TestFlight 사전 검증</li>
         </ul>
         <p class="stack">Swift · UIKit · SwiftUI · MVVM · Swift Concurrency · RxSwift · Combine · Moya · SendbirdChat SDK · CoreData</p>
-        <p class="links">
-          <a href="https://apps.apple.com/kr/app/id1616970174">모바일약국 App Store</a> ·
-          <a href="https://apps.apple.com/kr/app/id6447938758">약사님용 App Store</a>
-        </p>
-
-        <div class="topic">
-          <h4>새 디자인에 맞춰 두 앱을 처음부터 재구축 (모바일약국 3.0 · 약사님용 2.0)</h4>
-          <p class="why">앱 전체 디자인이 새로 바뀌면서, Storyboard 구조를 고치기보다 새 프로젝트로 다시 만드는 편이 빠르고 안전하다고 보고 결정.</p>
-          <ul>
-            <li>Storyboard를 걷어내고 코드 기반 UI와 MVVM 아키텍처로 새 프로젝트를 구성해 메이저 버전으로 출시</li>
-            <li>약사님용 2.0은 채팅·처방전·결제 요청 등 핵심 화면을 약 3주 만에 새로 만들어 출시</li>
-            <li>DEBUG·RELEASE 타깃을 분리해 개발과 운영 환경을 나눠 관리하는 기반 마련</li>
-          </ul>
-        </div>
-
-        <div class="topic">
-          <h4>약국 통계 대시보드와 SwiftUI 커스텀 차트 (약사님용)</h4>
-          <p class="why">약국 매출·조제 데이터를 한눈에 보여주기 위해 막대와 선을 겹친 복합 차트가 필요해, 차트 라이브러리 없이 직접 구현.</p>
-          <ul>
-            <li>SwiftUI <code>Path</code>로 막대·선 복합 차트(CombineChart), 스파크 차트, 도넛 차트를 직접 구현</li>
-            <li>데이터 범위에 맞춰 y축 눈금을 보기 좋은 값으로 맞추는 nice number 계산 로직 작성</li>
-            <li>주별·월별 분석, 전월 대비 매출, 연령대별 고객 비율, BEST 판매 상품 화면 구현 및 대표 계정에만 통계가 보이도록 권한 처리</li>
-          </ul>
-        </div>
-
-        <div class="topic">
-          <h4>약국 간 의약품 교환(교품) 거래 기능 신규 개발 (약사님용)</h4>
-          <p class="why">약국끼리 남는 의약품을 사고팔 수 있는 거래 기능을 iOS 단독으로 개발 (2024.08 – 2025.02).</p>
-          <ul>
-            <li>거래 게시글 등록·수정·삭제·거래 완료, 검색, 북마크, 정렬, 페이징 구현</li>
-            <li>관심 키워드를 등록하면 알림을 받는 키워드 알림 기능 구현</li>
-            <li>채팅 안에서 거래를 요청하고 거래내역서를 확인하는 흐름, 인장(도장) 관리, 카드 등록과 간편결제 연동</li>
-          </ul>
-        </div>
-
-        <div class="topic">
-          <h4>채팅 화면 자체 구현</h4>
-          <p class="why">Sendbird UIKit의 기본 화면으로는 약사 업무에 맞는 UI를 만들기 어려웠고, 이전 회사에서 채팅 UI를 직접 구현해 본 경험이 있어 자체 구현으로 결정.</p>
-          <ul>
-            <li>Sendbird UIKit 대신 SendbirdChat SDK 위에 UICollectionView로 채팅 화면을 직접 구현해, 업무에 맞는 UI를 자유롭게 바꿀 수 있는 구조 확보</li>
-            <li>페이징, 읽음 표시, 키보드 높이 대응, 캐시된 메시지를 먼저 보여준 뒤 서버 메시지로 갱신하는 로딩 방식 구현</li>
-            <li>여러 장 이미지 전송, 파일 뷰어, 메시지 삭제, 자주 쓰는 문구, 차단·알림 끄기, 온라인 상태 표시 구현</li>
-          </ul>
-        </div>
-
-        <div class="topic">
-          <h4>약국 지도 마커 클러스터링 직접 구현 (모바일약국)</h4>
-          <p class="why">지도에 약국이 많이 모이면 마커가 겹쳐 원하는 약국을 고르기 어려워서, 가까운 약국을 묶어 보여주는 클러스터링을 직접 구현.</p>
-          <ul>
-            <li>현재 보이는 지도 영역을 위도·경도 기준 격자(6×6)로 나누고, 같은 칸에 속한 약국을 하나의 마커로 묶는 그리드 기반 클러스터링 구현</li>
-            <li>묶인 약국 수를 배지로 표시하고, 제휴 약국이 있으면 대표 마커로 우선 표시</li>
-            <li>지도를 움직이면 화면에 보이는 영역의 약국만 서버에서 다시 받아와 다시 묶고, 마커를 누르면 해당 칸의 약국 목록을 하단 시트로 표시</li>
-            <li>네이버 지도 SDK를 감싼 MapView를 만들어 화면에서는 마커 추가·카메라 이동만 호출하도록 분리</li>
-          </ul>
-        </div>
-
-        <div class="topic">
-          <h4>SwiftUI와 async/await로 단계적 전환</h4>
-          <p class="why">Apple의 SwiftUI·Swift Concurrency 중심 흐름에 맞춰 가기 위해 자발적으로 시작했고, 한 번에 바꾸지 않고 영향이 적은 화면부터 순서대로 진행.</p>
-          <ul>
-            <li>신규 화면은 SwiftUI로 개발하고, 기존 화면은 영향도가 낮은 순서로 바꾸는 우선순위 전략 수립</li>
-            <li>UIHostingController 기반 BaseView·BaseViewController로 UIKit과 SwiftUI가 공존하는 하이브리드 구조 설계</li>
-            <li>전체 화면의 82%(모바일약국), 58%(약사님용)를 SwiftUI로 전환</li>
-            <li>로그인·Splash·홈·약국 등록·채팅·결제까지 화면 단위로 RxSwift·콜백 코드를 async/await로 전환하고 레거시 코드 제거</li>
-            <li>프로토콜 기반 Worker로 네트워크 의존성을 주입하도록 바꿔, Mock 객체로 테스트할 수 있는 구조 확보</li>
-          </ul>
-        </div>
-
-        <div class="topic">
-          <h4>로그인 모듈화 (모바일약국)</h4>
-          <p class="why">카카오·애플 소셜 로그인, 일반 로그인, 본인인증, 탈퇴 처리 코드가 여러 화면에 흩어져 있어 하나의 모듈로 모음.</p>
-          <ul>
-            <li>로그인 관련 로직을 <code>LoginService</code> 모듈로 분리하고 소셜 로그인과 일반 로그인 흐름을 나눔</li>
-            <li>토큰 재발급, PASS 본인인증, 탈퇴 요청 계정 처리 등 예외 상황을 모듈 안에서 일관되게 처리</li>
-            <li>이후 의존성 주입을 적용하고 <code>LoginService</code>의 싱글톤 패턴 제거</li>
-          </ul>
-        </div>
-
-        <div class="topic">
-          <h4>결제·처방전 데이터 암호화</h4>
-          <p class="why">카드 정보와 처방전 이미지 같은 민감 데이터를 안전하게 전송하기 위해 표준 암호화 방식을 적용.</p>
-          <ul>
-            <li>카드 정보는 RSA, 처방전 이미지는 AES-GCM으로 암호화하는 로직을 <code>Cryptable</code> 프로토콜로 추상화해 앱 전반에서 같은 방식으로 사용하도록 모듈화</li>
-            <li>이미지 암호화는 처음 다루는 영역이라 직접 조사해 AES-GCM 방식을 선정</li>
-          </ul>
-        </div>
-
-        <div class="topic">
-          <h4>품질·안정성 관리</h4>
-          <p class="why">배포 후 발견되는 문제는 사용자 신뢰에 바로 영향을 주기 때문에, 배포 전 검증과 이슈 대응 과정을 직접 마련.</p>
-          <ul>
-            <li>정식 배포 전 TestFlight 베타 배포와 사내 테스트로 회귀 이슈를 미리 발견해 수정</li>
-            <li>Instruments로 화면을 닫은 뒤에도 해제되지 않는 메모리 누수를 찾아, 원인인 순환 참조를 weak self로 해결</li>
-            <li>CS·QA로 들어온 이슈를 직접 재현해 원인을 분석하고, CS팀에 공유한 뒤 빠르게 수정 배포</li>
-            <li>iOS 26 출시 직후에는 Liquid Glass를 비활성화해 기존 UI를 유지하고, 이후 TabBar 색상 등을 맞춘 뒤 다시 적용</li>
-          </ul>
-        </div>
 
         <details class="more">
-          <summary>그 밖의 작업 더 보기</summary>
+          <summary>상세 작업 보기</summary>
           <ul>
-            <li>Notification Service Extension으로 푸시 알림에 프로필 사진과 첨부 이미지 표시, 푸시를 누르면 해당 채팅방으로 이동</li>
-            <li>네이버 지도 약국 찾기: 시·군구·읍면동 지역 필터, 이벤트 약국 필터, 검색 기록</li>
-            <li>복약지도·약제비 영수증: CoreData로 로컬 저장(모델 버전 마이그레이션 포함), 화면을 이미지로 렌더링해 저장·공유, 검색과 정렬</li>
-            <li>결제: 쿠폰 적용·해제, 포인트 사용, 카드 등록, SwiftUI 결제 화면</li>
-            <li>재사용 UI 컴포넌트: 디자이너가 Figma에 정의한 규격을 옮긴 EmptyStateView 등 공통 컴포넌트 구현, 오픈소스 SegementSlide를 회사 GitHub에 fork해 Pod으로 관리하며 필요한 부분을 직접 수정해 사용</li>
-            <li>개발 생산성 도구: API 응답 시간을 보여주는 디버그 UI, 네트워크 디버거, 디버그 모드 간편 로그인</li>
-            <li>Privacy Manifest 대응, Firebase Crashlytics 개발·운영 버전 분리</li>
+            <li>DEBUG·RELEASE 타깃을 분리해 개발과 운영 환경을 나눠 관리</li>
+            <li>SwiftUI 스파크 차트·도넛 차트, 전월 대비 매출·연령대별 고객 비율·BEST 판매 상품 화면, 대표 계정 권한 처리</li>
+            <li>거래 게시글 등록·수정·삭제·완료, 검색·북마크·정렬·페이징, 키워드 알림, 채팅 안 거래 요청과 거래내역서, 인장 관리, 카드 등록과 간편결제</li>
+            <li>채팅: 페이징, 읽음 표시, 키보드 대응, 캐시 우선 로딩, 여러 장 이미지 전송, 파일 뷰어, 메시지 삭제, 자주 쓰는 문구, 차단·알림 끄기, 온라인 상태</li>
+            <li>지도 마커 클러스터링 직접 구현: 보이는 영역을 6×6 격자로 나눠 묶고 제휴 약국을 우선 표시, 네이버 지도 SDK를 감싼 MapView 분리</li>
+            <li>로그인: 카카오·애플·일반 로그인, 토큰 재발급, PASS 본인인증, 탈퇴 처리를 <code>LoginService</code>로 통합</li>
+            <li>카드 정보는 RSA, 처방전 이미지는 AES-GCM으로 암호화해 <code>Cryptable</code> 프로토콜로 모듈화</li>
+            <li>CS·QA 이슈 재현과 수정 배포, iOS 26 Liquid Glass 대응</li>
+            <li>Notification Service Extension으로 푸시에 프로필 사진·첨부 이미지 표시, 채팅방 이동</li>
+            <li>약국 찾기 지역·이벤트 필터, 검색 기록, 복약지도·영수증 CoreData 저장과 이미지 공유</li>
+            <li>쿠폰·포인트·카드 결제 화면, Figma 규격 기반 공통 컴포넌트, SegementSlide fork 관리</li>
+            <li>API 응답 시간 디버그 UI, 네트워크 디버거, Privacy Manifest, Crashlytics 환경 분리</li>
           </ul>
         </details>
       </article>
@@ -180,14 +125,17 @@
           <h3>마지막삼십분 <span class="sub">iOS 개발자 · 정규직</span></h3>
           <span class="period">2023.01 – 2023.08 · 8개월</span>
         </div>
-        <p class="desc">주차 대행 B2B 플랫폼 <b>잇차 링커</b>의 기존 기능 개선과 배포를 담당했습니다. 시니어 iOS 개발자의 PR 리뷰를 거쳐 병합하는 방식으로 협업했습니다.</p>
-        <p class="stack">Swift · UIKit · MVVM · RxSwift · SnapKit · Moya</p>
         <ul>
-          <li>시스템 글자 크기(Dynamic Type)를 키워도 AlertView, 아이콘, 내비게이션 버튼이 함께 커지고 레이아웃이 깨지지 않도록 대응</li>
-          <li><code>Alertable</code> 프로토콜을 기반으로 시스템 Alert와 여러 PopUpView를 하나의 AlertView 체계로 통합</li>
-          <li>여러 개로 나뉘어 있던 Card 형태의 UITableViewCell을 하나로 합치고, 조건별 레이아웃 차이는 Builder·Factory 패턴으로 처리</li>
-          <li>UserDefaults 접근을 PropertyWrapper로 정리하고, Moya 사용을 간편하게 하는 EndPoint·RequestFactory 공통 유틸리티 추가</li>
+          <li>주차 대행 B2B 플랫폼 <b>잇차 링커</b> 기능 개선·배포, 시니어 개발자의 PR 리뷰를 거쳐 협업</li>
+          <li>Dynamic Type 대응, 여러 Alert·PopUp을 <code>Alertable</code> 프로토콜 기반 하나의 체계로 통합</li>
         </ul>
+        <details class="more">
+          <summary>상세 작업 보기</summary>
+          <ul>
+            <li>Card 형태 UITableViewCell을 하나로 합치고 Builder·Factory 패턴으로 분기 처리</li>
+            <li>UserDefaults를 PropertyWrapper로 정리, EndPoint·RequestFactory 공통 유틸리티 추가</li>
+          </ul>
+        </details>
       </article>
 
       <!-- 넛지스트 -->
@@ -196,44 +144,16 @@
           <h3>넛지스트 <span class="sub">iOS 개발자 · 정규직</span></h3>
           <span class="period">2020.10 – 2022.08 · 1년 11개월</span>
         </div>
-        <p class="desc">
-          교육·취미·자기계발 분야의 1:1 화상 클래스 플랫폼 <b>Lessoning</b>의 iOS 앱을 개발했습니다.
-          서버, 안드로이드, iOS 개발자 3명인 팀에서 iOS를 혼자 맡아 설계부터 App Store 출시(1.0, 2021.06), 유지보수까지 담당했습니다. (현재 서비스 종료)
-        </p>
-        <p class="stack">Swift · UIKit · ReactorKit · RxSwift · SnapKit · GRDB · HaishinKit</p>
-
-        <div class="topic">
-          <h4>채팅 화면 구현</h4>
-          <p class="why">채팅 UI를 처음 다루는 상황이라, 다른 회사들의 구현 사례를 조사하는 것부터 시작.</p>
-          <ul>
-            <li>LINE 엔지니어링 블로그와 Sendbird의 메시지 셀 구조를 참고해 UICollectionViewFlowLayout 기반 채팅 화면 구현</li>
-            <li>처음 사용한 외부 채팅 레이아웃 라이브러리를 걷어내고 직접 만든 ChatFlowLayout으로 교체</li>
-            <li>텍스트·파일·예약 티켓 말풍선을 Factory 패턴으로 통합하고, 채팅방을 나가도 진행 중인 파일 업로드·다운로드가 유지되도록 처리</li>
-            <li>채팅 메시지 로컬 저장소를 SQLite.swift에서 GRDB로 교체</li>
-          </ul>
-        </div>
-
-        <div class="topic">
-          <h4>화상 수업과 결제</h4>
-          <ul>
-            <li>1:1 화상 클래스를 위해 HaishinKit 라이브러리를 도입해 RTMP 스트리밍 구현</li>
-            <li>토스페이먼츠 PG 결제와 쿠폰 발급 기능을 앱에 연동</li>
-          </ul>
-        </div>
-
-        <div class="topic">
-          <h4>공통 UI 컴포넌트</h4>
-          <ul>
-            <li>Calendar, PhotoPicker, ImageDetailView, ExpandableTableView, TimePicker 등 핵심 기능에 필요한 컴포넌트를 직접 구현</li>
-            <li>요구사항에 맞지 않는 외부 라이브러리는 UI 코드를 직접 수정해 사용</li>
-          </ul>
-        </div>
-
+        <ul>
+          <li>1:1 화상 클래스 플랫폼 <b>Lessoning</b>의 iOS를 혼자 맡아 설계부터 App Store 출시·유지보수 (서비스 종료)</li>
+          <li>채팅 화면과 <code>ChatFlowLayout</code> 직접 구현, RTMP 화상 수업과 PG 결제 연동</li>
+        </ul>
         <details class="more">
-          <summary>그 밖의 작업 더 보기</summary>
+          <summary>상세 작업 보기</summary>
           <ul>
-            <li>이미지 디스크 캐싱, 리사이즈, 프리페치로 목록 화면의 이미지 로딩 개선</li>
-            <li>카카오 로그인, 휴대폰 인증, 강사 일정·휴가 설정, 회원 탈퇴 기능 구현</li>
+            <li>LINE 블로그와 Sendbird 셀 구조를 참고해 채팅 구현, 채팅방을 나가도 파일 전송 유지, 로컬 저장소를 GRDB로 교체</li>
+            <li>Calendar·PhotoPicker·TimePicker 등 컴포넌트 구현, 이미지 캐싱·프리페치 개선</li>
+            <li>카카오 로그인, 휴대폰 인증, 강사 일정 설정, 회원 탈퇴</li>
           </ul>
         </details>
       </article>
@@ -243,74 +163,30 @@
     <section>
       <h2>기술</h2>
       <dl class="skills">
-        <dt>Language</dt><dd>Swift</dd>
-        <dt>UI</dt><dd>SwiftUI (커스텀 차트 포함), UIKit (코드 기반), SnapKit</dd>
-        <dt>Architecture</dt><dd>MVVM (Input/Output), ReactorKit, TCA (학습 중), 의존성 주입</dd>
-        <dt>비동기</dt><dd>Swift Concurrency, Combine, RxSwift</dd>
-        <dt>iOS</dt><dd>CoreData, Notification Service Extension, Dynamic Type, Privacy Manifest</dd>
-        <dt>Network · Data</dt><dd>Moya, GRDB, RSA · AES-GCM 암호화</dd>
-        <dt>SDK 연동</dt><dd>SendbirdChat, 네이버 지도, 카카오·애플 로그인, 토스페이먼츠, HaishinKit (RTMP)</dd>
-        <dt>Tools</dt><dd>Xcode Instruments, TestFlight, Firebase Crashlytics, Git, Figma, Claude Code</dd>
+        <dt>iOS</dt><dd>Swift, SwiftUI, UIKit, Swift Concurrency, Combine, RxSwift</dd>
+        <dt>구조</dt><dd>MVVM, ReactorKit, 의존성 주입, TCA</dd>
+        <dt>AI</dt><dd>Claude, Claude Code</dd>
+        <dt>도구</dt><dd>Xcode Instruments, TestFlight, Crashlytics, Git, Figma</dd>
       </dl>
     </section>
 
     <!-- ===== 학습 · 활동 ===== -->
     <section>
       <h2>학습 · 활동</h2>
-
-      <article class="item">
-        <div class="item-head">
-          <h3>Weather-TCA <span class="sub">TCA 학습 프로젝트</span></h3>
-          <span class="period">2026.08 – 진행 중</span>
-        </div>
-        <ul>
-          <li>Root 리듀서에서 Scope·ifLet으로 Splash·Main Feature를 조합해 화면 전환 상태 관리</li>
-          <li>WeatherAdapter를 DependencyKey로 분리해 실제 네트워크 호출(liveValue)과 프리뷰용 Mock(previewValue) 구분</li>
-          <li>TestStore로 날씨 조회 성공·실패와 화면 전환 로직 테스트</li>
-          <li>개념, 내부 동작, Dependency, 테스트, 트러블슈팅까지 학습 과정을 velog 시리즈로 기록</li>
-        </ul>
-        <p class="links">
-          <a href="https://github.com/minios-x-x/Weather-TCA">GitHub</a> ·
-          <a href="https://velog.io/@jxxnnee/series/SwiftUI-TCA-Study">velog 시리즈</a>
-        </p>
-      </article>
-
-      <article class="item">
-        <div class="item-head">
-          <h3>iOS Interview Prep <span class="sub">iOS 기술 질문 학습 기록</span></h3>
-          <span class="period">2026.09 – 진행 중</span>
-        </div>
-        <ul>
-          <li>레벨별 iOS 질문 목록에서 현재 연차에 맞는 레벨 2~3 질문을 골라, 직접 이해한 내용으로 답변을 작성해 velog에 15편 포스팅</li>
-          <li>답변마다 실제 프로젝트 경험을 근거로 연결 (예: async/await 전환 우선순위, 네트워크 API 클라이언트 프로토콜 추상화, SwiftUI·UIKit 함께 쓰기, 의존성 주입)</li>
-          <li>공부하다 파생된 주제는 번외 글로 정리 (예: Swift Concurrency에서 Task가 취소되는 방식)</li>
-        </ul>
-        <p class="links">
-          <a href="https://github.com/minios-x-x/iOS-Interview-Prep">GitHub</a>
-        </p>
-      </article>
-
-      <ul class="plain">
-        <li>iO3S 스터디 (2019) · 6~8명이 매주 Swift 주제를 발표하는 스터디 · <a href="https://io3s.github.io/">공동 기술 블로그</a></li>
-        <li>Programmers 알고리즘 문제 Swift 풀이 기록 · <a href="https://github.com/jxxnnee/Programmers-Algorithm">GitHub</a></li>
+      <ul class="compact">
+        <li><b><a href="https://github.com/minios-x-x/iOS-Interview-Prep">iOS Interview Prep</a></b> (2026.09 –) AI와 대화하며 iOS 개념을 깊이 있게 정리하는 학습 기록. 이해되지 않는 부분은 이해될 때까지 되묻고, 가능한 주제는 실무 경험과 연결해 블로그에 글로 정리</li>
+        <li><b><a href="https://github.com/minios-x-x/Weather-TCA">Weather-TCA</a></b> (2026.08 –) TCA 학습 프로젝트, 테스트 작성과 <a href="https://velog.io/@jxxnnee/series/SwiftUI-TCA-Study">velog 시리즈</a></li>
+        <li><a href="https://io3s.github.io/">iO3S 스터디</a> (2019) · <a href="https://github.com/jxxnnee/Programmers-Algorithm">알고리즘 풀이 기록</a></li>
       </ul>
     </section>
 
     <!-- ===== 학력 ===== -->
     <section>
       <h2>학력</h2>
-      <article class="item">
-        <div class="item-head">
-          <h3>인덕대학교 <span class="sub">컴퓨터소프트웨어학과 학사 (전공심화과정, 야간)</span></h3>
-          <span class="period">2020.03 – 2021.02</span>
-        </div>
-      </article>
-      <article class="item">
-        <div class="item-head">
-          <h3>인덕대학교 <span class="sub">컴퓨터소프트웨어학과 전문학사</span></h3>
-          <span class="period">2013.03 – 2020.02</span>
-        </div>
-      </article>
+      <ul class="compact">
+        <li>인덕대학교 컴퓨터소프트웨어학과 학사 (전공심화과정, 야간) · 2020.03 – 2021.02</li>
+        <li>인덕대학교 컴퓨터소프트웨어학과 전문학사 · 2013.03 – 2020.02</li>
+      </ul>
     </section>
 
   </main>
